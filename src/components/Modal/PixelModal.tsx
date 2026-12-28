@@ -1,17 +1,15 @@
-import { useEffect, useState } from 'react';
 import Modal from 'react-modal';
 import GridItem from '../../data/types';
 
 interface ExtendedGridItem extends GridItem {
   open: boolean;
+  onRequestClose: () => void;
 }
 
 Modal.setAppElement('#root');
 
 function PixelModal(prop: ExtendedGridItem) {
-  const { name, message, pfp, open } = prop;
-
-  console.log(open);
+  const { name, message, pfp, open, onRequestClose } = prop;
 
   const customStyles = {
     content: {
@@ -23,21 +21,12 @@ function PixelModal(prop: ExtendedGridItem) {
       transform: 'translate(-50%, -50%)',
     },
   };
-  useEffect(() => {
-    setIsOpen(open);
-  }, [open]);
-
-  const [modalIsOpen, setIsOpen] = useState(open);
-
-  function closeModal() {
-    setIsOpen(false);
-  }
 
   return (
     <div className="mx-4">
       <Modal
-        isOpen={modalIsOpen}
-        onRequestClose={closeModal}
+        isOpen={open}
+        onRequestClose={onRequestClose}
         style={customStyles}
       >
         <div className="meta flex gap-4 justify-between items-center min-w-lg">

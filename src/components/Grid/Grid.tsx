@@ -16,7 +16,7 @@ function Grid() {
 
   const openModal = (item: GridItem) => {
     setData(item);
-    setOpen(!open);
+    setOpen(true);
   };
 
   return (
@@ -24,6 +24,7 @@ function Grid() {
       <PixelModal
         color={data.color}
         open={open}
+        onRequestClose={() => setOpen(false)}
         name={data.name}
         pfp={data.pfp}
         message={data.message}
@@ -38,14 +39,13 @@ function Grid() {
               {rowIndex + 1}
             </div>
             {row.map((pixel, ind) => (
-              <div className="w-screen">
+              <div className="w-screen" key={pixel.col}>
                 <div>
                   {rowIndex === 0 ? (
                     <p className="text-center">{ind + 1}</p>
                   ) : null}
                 </div>
                 <div
-                  key={Math.floor(Math.random() * 100000)}
                   className={`pixel grow  min-h-[40px] border-2 border-black`}
                   style={{
                     backgroundColor:
